@@ -17,7 +17,7 @@ final class FieldElement
     {
         Modular::requireBackend();
         $this->modulus = $modulus;
-        $this->value = Modular::add($value, '0', $modulus); // normalize
+        $this->value = Modular::add($value, '0', $modulus);
     }
 
     public function value(): string
@@ -54,6 +54,22 @@ final class FieldElement
             throw new \RuntimeException('Not invertible');
         }
         return new self($i, $this->modulus);
+    }
+
+    public function sub(self $other): self
+    {
+        $this->sameField($other);
+        return new self(Modular::sub($this->value, $other->value, $this->modulus), $this->modulus);
+    }
+
+    public function div(self $other): self
+    {
+        return $this->mul($other->inv());
+    }
+
+    public function neg(): self
+    {
+        return new self(Modular::sub('0', $this->value, $this->modulus), $this->modulus);
     }
 
     private function sameField(self $other): void

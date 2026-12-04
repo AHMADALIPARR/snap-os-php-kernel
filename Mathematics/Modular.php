@@ -5,7 +5,7 @@ namespace SnapOs\PhpKernel\Mathematics;
 
 /**
  * Arbitrary-precision modular arithmetic.
- * Prefer GMP when available; fall back to BCMath; otherwise BLOCKED.
+ * Prefer GMP when available; fall back to BCMath.
  */
 final class Modular
 {
@@ -23,7 +23,7 @@ final class Modular
     public static function requireBackend(): void
     {
         if (self::available() === 'none') {
-            throw new \RuntimeException('BLOCKED: MATH requires gmp or bcmath extension');
+            throw new \RuntimeException('MATH requires gmp or bcmath extension');
         }
     }
 
@@ -47,6 +47,20 @@ final class Modular
         return bcmod(bcmul($a, $b, 0), $m, 0);
     }
 
+    /** (a - b) mod m */
+    public static function sub(string $a, string $b, string $m): string
+    {
+        self::requireBackend();
+        if (extension_loaded('gmp')) {
+            return gmp_strval(gmp_mod(gmp_sub($a, $b), $m));
+        }
+        $r = bcmod(bcsub($a, $b, 0), $m, 0);
+        if (bccomp($r, '0', 0) < 0) {
+            $r = bcadd($r, $m, 0);
+        }
+        return $r;
+    }
+
     /** a^e mod m (binary exponentiation) */
     public static function pow(string $a, string $e, string $m): string
     {
@@ -54,7 +68,6 @@ final class Modular
         if (extension_loaded('gmp')) {
             return gmp_strval(gmp_powm($a, $e, $m));
         }
-        // BCMath fallback
         $result = '1';
         $base = bcmod($a, $m, 0);
         $exp = $e;
@@ -83,7 +96,6 @@ final class Modular
             }
             return gmp_strval($inv);
         }
-        // BCMath extended gcd
         $old_r = $a;
         $r = $m;
         $old_s = '1';
