@@ -7,13 +7,17 @@ namespace SnapOs\PhpKernel\NativeBridge;
  * Integrate PHP services into the existing SNAP-OS process architecture
  * without shell interpolation or arbitrary command invocation.
  *
- * This bridge exposes pure PHP callable entry points and a narrow FFI/shared-
- * memory interface placeholder. No exec(), system(), passthru(), or backticks.
+ * Two surfaces:
+ *  1. Pure-PHP service registry (always available).
+ *  2. Optional FFI bridge into libsnap_os.so (C ABI) when present.
+ *
+ * No exec(), system(), passthru(), shell_exec, proc_open, or backticks.
  */
 final class Bridge
 {
     /** @var array<string,callable> */
     private array $services = [];
+    private ?FfiBridge $ffi = null;
 
     public function register(string $name, callable $handler): void
     {
@@ -37,19 +41,42 @@ final class Bridge
     }
 
     /**
+     * Attach the FFI native bridge. Fail-closed if FFI or library missing.
+     */
+    public function attachFfi(?string $libPath = null): FfiBridge
+    {
+        $this->ffi = new FfiBridge($libPath);
+        return $this->ffi;
+    }
+
+    public function ffi(): ?FfiBridge
+    {
+        return $this->ffi;
+    }
+
+    /**
      * Safe environment probe — no command execution.
      */
     public static function runtimeInfo(): array
     {
+        $ffiOk = extension_loaded('ffi');
+        $libPath = FfiBridge::defaultLibPath();
+        $libPresent = is_file($libPath);
+
         return [
             'php_version' => PHP_VERSION,
             'sapi' => PHP_SAPI,
             'extensions' => get_loaded_extensions(),
             'int_size' => PHP_INT_SIZE,
+            'ffi' => $ffiOk,
+            'native_lib_path' => $libPath,
+            'native_lib_present' => $libPresent,
+            'native_bridge_status' => $ffiOk && $libPresent ? 'READY' : 'BLOCKED',
             'disabled_functions' => array_filter(
                 ['exec', 'system', 'passthru', 'shell_exec', 'proc_open', 'popen'],
                 fn($f) => function_exists($f)
             ),
+            'hack_backend' => 'OPEN — separate runtime; see hack/ and PROOF_DEBT.md',
         ];
     }
 }
