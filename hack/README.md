@@ -1,6 +1,6 @@
-# Hack backend — full SnapOS\Kernel surface
+# Hack · SnapOS\Kernel
 
-Parallel implementation of the kernel modules in strict Hack.
+Strict-Hack mirror of `src/SnapOS/Kernel/`.
 
 ```
 hack/src/SnapOS/Kernel/
@@ -14,12 +14,8 @@ hack/src/SnapOS/Kernel/
   KernelRuntime.hack
 ```
 
-Wire matches the PHP `src/SnapOS/Kernel/` tree: same domains, same AES-GCM vault, same ledger chain, same registry URIs, same station CDEF.
-
-Boot:
-
 ```hack
 $rt = KernelRuntime::boot('7319');
 ```
 
-Requires HHVM with openssl/hash. Same station ABI as PHP NativeBridge for shared `.so` hooks.
+Same digests, AES-GCM vault, ledger chain, registry URIs, station CDEF as the PHP surface.
