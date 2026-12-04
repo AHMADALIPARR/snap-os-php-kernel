@@ -113,8 +113,8 @@ sequenceDiagram
 | `NativeBridge/FfiBridge.php` | Shared-lib loader |
 | `tests/kernel_runtime.php` | Kernel suite |
 | `tests/run_all.php` | Extended suite |
-| `formal/lean/ParrHash.lean` | Forest types |
-| `formal/coq/Modular.v` | Modular lemmas |
+| `formal/lean/.../FieldElement.lean` | ZMod field · Mathlib |
+| `formal/coq/FieldElement.v` | FieldElementSpec · Coq |
 
 ---
 
