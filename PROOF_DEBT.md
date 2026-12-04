@@ -67,6 +67,10 @@ Last updated: 2026-12-04
 |------------|--------|----------|-------|
 | No shell interpolation / exec | ADMIT | code inspection | Bridge never calls exec family |
 | Service registration + call | ADMIT | tests | |
+| PHP 8 FFI → C ABI (libsnap_os.so) | ADMIT (adapter) | NativeBridge/FfiBridge.php | Fail-closed until .so present; symbols defined |
+| Native library present + station encode/decode | BLOCKED | runtimeInfo() | libsnap_os.so not shipped in this tree |
+| Call into HHVM / Hack bytecode from PHP | — | — | Explicitly impossible; different VMs |
+| Hack parallel backend | OPEN | hack/ | Skeleton only; no HHVM evidence |
 
 ## UI tabs
 | Obligation | Status | Evidence | Notes |

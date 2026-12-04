@@ -8,8 +8,9 @@ Expansion of LAB-7319 v4 PHP implementation into a native subsystem for SNAP-OS.
 
 - PHP 8.1+ CLI (tested 8.3.6)
 - Extensions: **sodium**, **hash**, **json**, **openssl** (required)
-- **gmp** or **bcmath** (required for MATH; currently BLOCKED in this environment)
-- **sqlite3** (optional for future persistent indexes)
+- **FFI** (for NativeBridge C ABI; present in this environment)
+- **gmp** or **bcmath** (required for MATH; currently BLOCKED)
+- **sqlite3** (optional)
 - No Laravel, Symfony, React, TypeScript or external cloud services
 - Fail-closed when required dependencies are missing (`bootstrap.php`)
 
@@ -24,77 +25,27 @@ Expansion of LAB-7319 v4 PHP implementation into a native subsystem for SNAP-OS.
 | LEDGER | `Ledger/` | ADMIT |
 | MATH | `Mathematics/` | BLOCKED (no gmp/bcmath) |
 | REGISTRY | `Registry/` | ADMIT |
-| NATIVE BRIDGE | `NativeBridge/` | ADMIT |
+| NATIVE BRIDGE | `NativeBridge/` | ADMIT (PHP registry) + FFI adapter; native .so BLOCKED |
+| Hack backend | `hack/` | OPEN (skeleton only) |
 | UI tabs | — | OPEN (host integration) |
 
 ## Quick start
 
 ```sh
-php bootstrap.php          # dependency gate (exits 1 on missing required ext)
-php tests/run_all.php      # regression suite
+php bootstrap.php          # dependency gate
+php tests/run_all.php      # regression suite (22 PASS)
 ```
 
-Expected (on a machine with sodium):
+## NativeBridge + FFI + Hack
 
-```
-=== SUMMARY ===
-Passed: 22  Failed: 0
-```
+- **PHP 8 FFI** (`NativeBridge/FfiBridge.php`) is the supported path into a SNAP-OS C ABI shared library (`libsnap_os.so`). Fail-closed until the library is present.
+- **HHVM / Hack bytecode cannot be targeted from standard PHP.** They are separate VMs. A parallel Hack skeleton lives under `hack/` and remains OPEN.
+- See `PROOF_DEBT.md` for exact status.
 
-MATH tests are skipped with an explicit BLOCKED message when gmp/bcmath are absent.
-
-## Verification commands (reproducible)
+## Verification
 
 ```sh
-# Core suite
 php tests/run_all.php
-
-# Original LAB-7319 ParrHash vectors (if original tree present)
-php -r 'require "ParrHash/ParrHash.php"; /* use namespaced call */'
-
-# Ledger self-check after appends is covered inside the suite
-```
-
-## Architecture notes
-
-- All cryptographic operations use **libsodium** primitives only.
-- Hash construction remains domain-separated `LAB-7319/PARRHASH/V1` for backward compatibility.
-- Ledger is append-only JSONL with hash chaining; **physical immutability is not claimed**.
-- NativeBridge never invokes shell, `exec`, `system`, `passthru`, or `proc_open`.
-- Identity seeds and session keys are zeroized on destruction where practical.
-
-## Proof debt
-
-See `PROOF_DEBT.md` for exact obligations, ADMIT/OPEN/BLOCKED status, and evidence pointers.
-
-## File inventory (core)
-
-```
-bootstrap.php
-ParrHash/ParrHash.php
-ParrHash/reference.py
-Merkle/MerkleTree.php
-Vault/Vault.php
-Sessions/PacketSession.php
-Messaging/MessagingEngine.php
-Ledger/Ledger.php
-Registry/ContentAddressedStore.php
-Mathematics/Modular.php
-Mathematics/FiniteField/FieldElement.php
-NativeBridge/Bridge.php
-tests/run_all.php
-PROOF_DEBT.md
-README.md
-formal/lean/   (placeholder)
-formal/coq/    (placeholder)
-```
-
-## SHA-256 release manifest
-
-Generate after final freeze:
-
-```sh
-find . -type f ! -path './.git/*' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
 ```
 
 ## ADMIT discipline
