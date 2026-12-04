@@ -40,6 +40,20 @@ Module FieldElementSpec.
   Definition has_inv (a : FieldElement) : Prop :=
     Z.gcd (fe_val a) (fe_mod a) = 1.
 
+  Definition fe_neg (a : FieldElement) : FieldElement :=
+    normalize (- fe_val a) (fe_mod a) (fe_mod_pos a).
+
+  (** Inverse via extended gcd; requires has_inv. *)
+  Definition fe_inv (a : FieldElement) (Ha : has_inv a) : FieldElement.
+    pose (g := Z.ggcd (fe_val a) (fe_mod a)).
+    (* g = (gcd, (u, v)) with u*a + v*m = gcd = 1 *)
+    refine (normalize (fst (snd g)) (fe_mod a) (fe_mod_pos a)).
+  Defined.
+
+  Definition fe_div (a b : FieldElement) (Hsame : fe_mod a = fe_mod b)
+    (Hb : has_inv b) : FieldElement :=
+    fe_mul a (fe_inv b Hb) Hsame.
+
   Lemma fe_add_comm : forall (a b : FieldElement) (Hsame : fe_mod a = fe_mod b),
     fe_val (fe_add a b Hsame) = fe_val (fe_add b a (eq_sym Hsame)).
   Proof.
