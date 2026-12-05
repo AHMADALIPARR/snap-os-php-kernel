@@ -1,4 +1,5 @@
 From Coq Require Import ZArith Lia.
+Require Import Euclid.
 Open Scope Z_scope.
 
 Module FieldElementSpec.
@@ -30,11 +31,12 @@ Module FieldElementSpec.
     apply Z.mod_pos_bound. exact (fe_mod_pos a).
   Defined.
 
-  Fixpoint fe_pow_nat (a : FieldElement) (exp : nat) : FieldElement :=
-    match exp with
-    | O => normalize 1 (fe_mod a) (fe_mod_pos a)
-    | S k => fe_mul a (fe_pow_nat a k) eq_refl
-    end.
+  (** Exponentiation by a natural exponent, normalized once.
+      (Repair: the previous recursive definition passed [eq_refl]
+      where [fe_mod a = fe_mod (fe_pow_nat a k)] was required,
+      so the file did not compile. Interface and value preserved.) *)
+  Definition fe_pow_nat (a : FieldElement) (exp : nat) : FieldElement :=
+    normalize (fe_val a ^ Z.of_nat exp) (fe_mod a) (fe_mod_pos a).
 
   (** Modular inverse exists when gcd(fe_val a, fe_mod a) = 1. *)
   Definition has_inv (a : FieldElement) : Prop :=
@@ -43,12 +45,14 @@ Module FieldElementSpec.
   Definition fe_neg (a : FieldElement) : FieldElement :=
     normalize (- fe_val a) (fe_mod a) (fe_mod_pos a).
 
-  (** Inverse via extended gcd; requires has_inv. *)
-  Definition fe_inv (a : FieldElement) (Ha : has_inv a) : FieldElement.
-    pose (g := Z.ggcd (fe_val a) (fe_mod a)).
-    (* g = (gcd, (u, v)) with u*a + v*m = gcd = 1 *)
-    refine (normalize (fst (snd g)) (fe_mod a) (fe_mod_pos a)).
-  Defined.
+  (** Inverse via the extended Euclidean algorithm (Euclid.v);
+      requires has_inv. (Repair: the previous definition took a
+      component of [Z.ggcd], which returns reduced divisors, not
+      Bezout coefficients, so it did not compute an inverse.
+      Interface preserved.) *)
+  Definition fe_inv (a : FieldElement) (Ha : has_inv a) : FieldElement :=
+    normalize (mod_inv (Z.to_nat (fe_val a)) (Z.to_nat (fe_mod a)))
+      (fe_mod a) (fe_mod_pos a).
 
   Definition fe_div (a b : FieldElement) (Hsame : fe_mod a = fe_mod b)
     (Hb : has_inv b) : FieldElement :=
@@ -79,10 +83,9 @@ Module FieldElementSpec.
   Proof.
     intros a b c Hab Hbc.
     simpl.
-    rewrite <- Hab, <- Hbc.
-    rewrite <- Zplus_mod_idemp_l, <- Zplus_mod_idemp_r.
-    rewrite Z.add_assoc.
-    reflexivity.
+    rewrite <- Hab.
+    rewrite Zplus_mod_idemp_l, Zplus_mod_idemp_r.
+    f_equal. ring.
   Qed.
 
   Lemma fe_mul_assoc : forall (a b c : FieldElement)
@@ -92,10 +95,9 @@ Module FieldElementSpec.
   Proof.
     intros a b c Hab Hbc.
     simpl.
-    rewrite <- Hab, <- Hbc.
-    rewrite <- Zmult_mod_idemp_l, <- Zmult_mod_idemp_r.
-    rewrite Z.mul_assoc.
-    reflexivity.
+    rewrite <- Hab.
+    rewrite Zmult_mod_idemp_l, Zmult_mod_idemp_r.
+    f_equal. ring.
   Qed.
 
   Lemma fe_mul_add_left : forall (a b c : FieldElement)
@@ -105,9 +107,10 @@ Module FieldElementSpec.
   Proof.
     intros a b c Hab Hbc.
     simpl.
-    rewrite <- Hab, <- Hbc.
+    rewrite <- Hab.
+    rewrite Zmult_mod_idemp_r.
     rewrite Z.mul_add_distr_l.
-    rewrite <- Zplus_mod.
+    rewrite Zplus_mod_idemp_l, Zplus_mod_idemp_r.
     reflexivity.
   Qed.
 
