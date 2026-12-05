@@ -42,7 +42,7 @@ c9110174d2ff19bc1f86b79831c39f789ce97a190f7eb6e3696d178163e25eac  ./hack/src/Sna
 e06e0e6ab0dee2e7e7938472b110a95daa7b823ea03fa8ef24fec157aeeb113a  ./hack/src/SnapOS/Kernel/NativeBridge.hack
 86e50e4347bb571eb398a1bf5af74ee63cd373c1546cd2504b3a7cdabf0e4e7d  ./hack/src/SnapOS/Kernel/ParrHash.hack
 ef91e91b38f4a216ce3e76cbe8c564f2f7daf36d7ea84c9a81ac184c46984676  ./hack/src/SnapOS/Kernel/Registry.hack
-7c3b7b3b4bdd4b47d0ed3f0b14f0fbd9cb9af755dfd8d2afad999b62427fe4c5  ./hack/src/SnapOS/Kernel/Vault.hack
+5d4c60fd9214c1d6ba08089781a918e67dbdf179340e9dd97a5e9caf0bb51662  ./hack/src/SnapOS/Kernel/Vault.hack
 9b685d23e61661bac0b93a726644728eec812f0044bfe47da3073bfe5867b981  ./hack/tests/kernel_runtime.hack
 ca3e7f041fb5f4099c5b925870289ee13aba8e172f33e5d93b1057c9665f9ebb  ./native/pqc_backend.c
 006b0bd4a594e4e754b8acf19413e632de543c9406380958593eb9488b2263f1  ./native/pqc_backend.h
