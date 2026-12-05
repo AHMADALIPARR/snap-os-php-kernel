@@ -1,6 +1,7 @@
 // strict
 // SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001
 // Copyright (C) 2026 SnapKitty West
+// Status: RUNTIME
 
 // Smoke test for the SnapOS\Kernel Hack backend, mirroring the
 // PHP kernel suite's boot assertions. Throws on any failure so

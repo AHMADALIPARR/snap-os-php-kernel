@@ -1,6 +1,7 @@
 <?php
 // SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001
 // Copyright (C) 2026 SnapKitty West
+// Status: RUNTIME
 declare(strict_types=1);
 
 spl_autoload_register(static function (string $class): void {

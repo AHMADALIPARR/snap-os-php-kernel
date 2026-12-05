@@ -1,6 +1,7 @@
 // strict
 // SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001
 // Copyright (C) 2026 SnapKitty West
+// Status: RUNTIME
 
 // Entry point for the SnapOS\Kernel Hack backend.
 // Boots the kernel for station 7319 and fails closed if the

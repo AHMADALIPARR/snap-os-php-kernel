@@ -1,5 +1,6 @@
 <!-- SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001 -->
 <!-- Copyright (C) 2026 SnapKitty West -->
+<!-- Status: LEDGER -->
 
 # Proof-Debt Ledger — SNAP-OS PHP Sovereign Services Kernel
 
@@ -110,3 +111,16 @@ Last updated: 2026-12-04
 | NTT / inverse-NTT round-trip | OPEN | — | evaluation form defined; round-trip not proved |
 | Negacyclic mul associativity/commutativity | OPEN | — | not yet proved in full generality |
 | ML-KEM/ML-DSA production integration | OPEN | — | OpenSSL 3.5 native backend + Vault binding pending |
+
+## PQC production backend (native/, Vault/PqcBackend.php)
+
+| Obligation | Status | Evidence | Notes |
+|------------|--------|----------|-------|
+| ML-KEM-768 / ML-DSA-65 / SLH-DSA-SHAKE-256s native backend | ADMIT (native) | native/test_pqc_backend.c ALL_PASS | OpenSSL 3.5.10 default provider; round-trip + tamper rejection |
+| KMAC256 / AES-256-GCM / SHA3-512 | ADMIT (native) | test_pqc_backend.c | SHA3-512 empty-string KAT; GCM tamper/tag rejection |
+| Algorithm binding on key import | ADMIT (native) | alg_binding_rejects_wrong_id | wrong algorithm id fails closed |
+| PHP FFI binding + transcript binding | OPEN | Vault/PqcBackend.php | no PHP runtime on build host; CI evidence pending |
+| Durable one-time signing state | ADMIT (formal) / OPEN (runtime) | OneTimeState.v/.lean; Vault/OneTimeStateStore.php | commit-before-emit, crash consumes, corrupt fails closed |
+| NTT round-trip / mul assoc-comm | OPEN | LatticeNTT.v/.lean | supporting lemmas proved; core obligation isolated |
+| Header + proof gate | ADMIT | formal/check_gate.sh | SPDX + status tags, Admitted/sorry scan, assumptions closed |
+| CI workflow | BLOCKED | GitHub App workflows permission | least-privilege workflow ready to add manually |

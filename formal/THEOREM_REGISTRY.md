@@ -1,5 +1,6 @@
 <!-- SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001 -->
 <!-- Copyright (C) 2026 SnapKitty West -->
+<!-- Status: LEDGER -->
 
 # Cross-Language Theorem Registry — SNAP-OS Formal
 
@@ -156,3 +157,25 @@ negacyclic multiplication associativity and commutativity in
 full generality, polynomial multiplication correspondence with
 the NTT, ML-KEM/ML-DSA encapsulation/signature correctness,
 and any complete ML-KEM/ML-DSA security claim.
+
+## NTT layer (formal/coq/LatticeNTT.v, formal/lean/LatticeNTT.lean)
+
+Status: OPEN-OBLIGATION. Proved: inverse-NTT definition and
+length, NTT of zero, root_sq (zeta^n = -1 mod q implies
+zeta^(2n) = 1 mod q), geom_sum_factor orthogonality identity,
+right distributivity, left identity pmul_one_l. OPEN: NTT /
+inverse-NTT round-trip, multiplication associativity and
+commutativity in full generality, NTT multiplication
+correspondence. Coq 8.18 exit 0 zero Admitted closed
+assumptions; Lean 4.34.1 exit 0 zero sorry.
+
+## One-time signing state (formal/coq/OneTimeState.v, formal/lean/OneTimeState.lean)
+
+Status: PROVED-CORE. Monotonic Unused -> Committed -> Used
+state machine, Corrupt fail-closed. Proved:
+emit_only_from_committed, corrupt_fail_closed,
+used_absorbing, used_emit_rejected,
+crash_after_commit_consumed, rank_monotonic,
+run_used_no_reuse, emit_at_most_once. Implemented by
+Vault/OneTimeStateStore.php (atomic persist + fsync +
+flock); PHP runtime evidence pending CI.

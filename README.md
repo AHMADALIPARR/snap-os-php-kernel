@@ -1,5 +1,6 @@
 <!-- SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001 -->
 <!-- Copyright (C) 2026 SnapKitty West -->
+<!-- Status: DOCUMENTATION -->
 
 # SNAP-OS // PHP Sovereign Services Kernel
 
@@ -118,6 +119,36 @@ sequenceDiagram
 | `tests/run_all.php` | Extended suite |
 | `formal/lean/.../FieldElement.lean` | ZMod field · Mathlib |
 | `formal/coq/FieldElement.v` | FieldElementSpec · Coq |
+| `formal/coq/Lattice.v` `formal/lean/Lattice.lean` | Z[x]/(x^n+1) · centered reduction · ML-KEM/ML-DSA parameters |
+| `formal/coq/LatticeNTT.v` `formal/lean/LatticeNTT.lean` | NTT layer · open round-trip obligation |
+| `formal/coq/OneTimeState.v` `formal/lean/OneTimeState.lean` | Durable one-time signing state machine |
+| `formal/coq/LamportOTS.v` `formal/coq/MerkleTree.v` | Hash-based PQ formal · Lean mirrors alongside |
+| `formal/check_gate.sh` | Fail-closed header/proof gate |
+| `native/pqc_backend.c` | OpenSSL 3.5 PQC boundary · ML-KEM-768 · ML-DSA-65 · SLH-DSA-SHAKE-256s |
+| `native/test_pqc_backend.c` | Round-trip, tamper-rejection and benchmark driver |
+| `Vault/PqcBackend.php` | PHP FFI binding · transcript binding · fail-closed |
+| `Vault/OneTimeStateStore.php` | Durable one-time state · commit-before-emit |
+
+---
+
+## Post-quantum backend
+
+Standardized primitives through the native OpenSSL 3.5 provider, isolated behind `native/pqc_backend.c` and bound from PHP by `Vault/PqcBackend.php`. Algorithm identifiers, protocol version, identity and session context are bound into every signed transcript. One-time signing state is durable and monotonic (`Vault/OneTimeStateStore.php`, specified in `formal/coq/OneTimeState.v`): commit persists before any signature is emitted, crash recovery consumes, corrupt state fails closed.
+
+Measured on the build host, single run of `native/test_pqc_backend.c` (all round-trip and tamper-rejection checks pass):
+
+| Operation | Time | Sizes (DER) |
+|-----------|------|-------------|
+| ML-KEM-768 keygen | 1.95 ms | pk 1206 B · sk 2498 B |
+| ML-KEM-768 encap | 0.69 ms | ct 1088 B · ss 32 B |
+| ML-KEM-768 decap | 0.35 ms | |
+| ML-DSA-65 keygen | 0.71 ms | pk 1974 B · sk 4098 B |
+| ML-DSA-65 sign | 3.83 ms | sig 3309 B |
+| ML-DSA-65 verify | 0.52 ms | |
+| SLH-DSA-SHAKE-256s keygen | 205 ms | pk 82 B · sk 150 B |
+| SLH-DSA-SHAKE-256s sign | 2187 ms | sig 29792 B |
+| SLH-DSA-SHAKE-256s verify | 3.25 ms | |
+| KMAC256 (64 B out) | 2.8 µs/op | |
 
 ---
 
