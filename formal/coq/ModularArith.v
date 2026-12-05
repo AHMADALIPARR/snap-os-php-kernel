@@ -1,3 +1,6 @@
+(* SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001 *)
+(* Copyright (C) 2026 SnapKitty West *)
+
 From Coq Require Import ZArith Znumtheory Lia.
 Require Import Euclid FieldElement.
 Import FieldElementSpec.

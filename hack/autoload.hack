@@ -1,4 +1,6 @@
 // strict
+// SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001
+// Copyright (C) 2026 SnapKitty West
 
 // Autoload for the SnapOS\Kernel Hack backend.
 // Includes every kernel class in dependency order. The Hack

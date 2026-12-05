@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001 -->
+<!-- Copyright (C) 2026 SnapKitty West -->
+
 # Cross-Language Theorem Registry — SNAP-OS Formal
 
 Coq and Lean 4 developments proving equivalent propositions.
@@ -112,3 +115,44 @@ made.
    separation for production instantiation.
 4. Standard Lean axioms (propext, Classical.choice, Quot.sound).
    Coq developments are closed under the global context.
+
+## Lattice foundations (formal/coq/Lattice.v, formal/lean/Lattice.lean)
+
+Polynomial quotient ring Z[x]/(x^n + 1), coefficient lists over
+Z/Int, negacyclic convolution in coefficient form, centered
+reduction, module vectors, matrix-vector products, ML-KEM
+(q = 3329, n = 256) and ML-DSA (q = 8380417, n = 256)
+parameter constants. Equivalent propositions in both languages.
+
+| Declaration | Proposition |
+|---|---|
+| padd_comm / paddComm | polynomial addition commutes |
+| padd_assoc / paddAssoc | polynomial addition associates |
+| padd_pneg / paddPneg | p + (-p) = zero coefficients |
+| pscale_padd_distrib | scalar multiplication distributes over addition |
+| center_mod / centerEmod | (center q a) mod q = a mod q |
+| center_bound / centerBound | -(q/2) <= center q a <= q/2 for q > 0 |
+| center_idempotent | center q (center q a) = center q a |
+| pcenter_bound | every centered coefficient within bound |
+| mlkem_center_bound | coefficients in [-1664, 1664] at q = 3329 |
+| mldsa_center_bound | coefficients in [-4190208, 4190208] at q = 8380417 |
+| mlkem_zeta | 17^128 mod 3329 = 3328 (primitive 256th root) |
+| mldsa_zeta | 1753^256 mod 8380417 = 8380416 (primitive 512th root) |
+| pmul_length | negacyclic product has exactly n coefficients |
+| pmul_padd_distrib_l | multiplication distributes over addition (left) |
+| pmul_zero_l | zero polynomial annihilates (left) |
+| vadd_comm / vaddComm | module vector addition commutes |
+| matvec_length | matrix-vector product preserves row count |
+| ntt_length | NTT evaluation form returns n coefficients |
+
+Build results: Coq 8.18.0 exit 0, zero Admitted, Print
+Assumptions closed under the global context (center_bound,
+pmul_padd_distrib_l, mlkem_zeta). Lean 4.34.1 exit 0, zero
+sorry; axioms standard only (propext, Classical.choice,
+Quot.sound); mlkem_zeta depends on no axioms.
+
+OPEN (not claimed): NTT / inverse-NTT round-trip correctness,
+negacyclic multiplication associativity and commutativity in
+full generality, polynomial multiplication correspondence with
+the NTT, ML-KEM/ML-DSA encapsulation/signature correctness,
+and any complete ML-KEM/ML-DSA security claim.

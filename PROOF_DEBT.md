@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001 -->
+<!-- Copyright (C) 2026 SnapKitty West -->
+
 # Proof-Debt Ledger — SNAP-OS PHP Sovereign Services Kernel
 
 Last updated: 2026-12-04
@@ -95,3 +98,15 @@ Last updated: 2026-12-04
 | Malformed binary / tampering tests | ADMIT | session + vault + ledger | |
 | Reproducible verification commands | ADMIT | README | |
 | Preserve C++ station, helix, Fibonacci, Pascal/6502 | ADMIT | not modified; original LAB-7319-v4 artifacts kept separate |
+
+## Lattice foundations (formal/coq/Lattice.v, formal/lean/Lattice.lean)
+
+| Obligation | Status | Evidence | Notes |
+|------------|--------|----------|-------|
+| Polynomial quotient ring arithmetic Z[x]/(x^n+1) | ADMIT (formal) | Lattice.v / Lattice.lean | additive laws, negacyclic mul length/distributivity/zero |
+| Centered modular reduction | ADMIT (formal) | center_mod/bound/idempotent | congruence, bound, idempotence proved |
+| ML-KEM / ML-DSA parameter arithmetic | ADMIT (formal) | mlkem/mldsa center bounds, zeta root facts | q=3329, q=8380417, n=256 |
+| Module-vector / matrix arithmetic | ADMIT (formal) | vadd_comm, matvec_length | definitions + basic laws |
+| NTT / inverse-NTT round-trip | OPEN | — | evaluation form defined; round-trip not proved |
+| Negacyclic mul associativity/commutativity | OPEN | — | not yet proved in full generality |
+| ML-KEM/ML-DSA production integration | OPEN | — | OpenSSL 3.5 native backend + Vault binding pending |
