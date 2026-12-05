@@ -42,7 +42,7 @@ final class KernelRuntime {
       $payload = $r['payload'];
       if (($payload['event'] ?? null) === 'kernel_boot') {
         $s = $payload['station'] ?? null;
-        return  is string ?  : null;
+        return $s is string ? $s : null;
       }
     }
     return null;
