@@ -23,7 +23,10 @@ final class Ledger {
     $prevHash = $this->chain === vec[]
       ? \str_repeat('0', 64)
       : $this->chain[\count($this->chain) - 1]['entry_hash'];
-    $encoded = \json_encode($payload, \JSON_THROW_ON_ERROR);
+    $encoded = \json_encode($payload);
+    if ($encoded === false) {
+      throw new \RuntimeException('ledger payload encode failed');
+    }
     $entryHash = ParrHash::digest("ledger:{$seq}", $prevHash.'|'.$encoded);
     $record = shape(
       'seq' => $seq,
@@ -41,7 +44,10 @@ final class Ledger {
       if ($rec['seq'] !== $idx + 1 || $rec['prev_hash'] !== $expectedPrev) {
         return false;
       }
-      $encoded = \json_encode($rec['payload'], \JSON_THROW_ON_ERROR);
+      $encoded = \json_encode($rec['payload']);
+      if ($encoded === false) {
+        return false;
+      }
       if (!ParrHash::verify("ledger:{$rec['seq']}", $expectedPrev.'|'.$encoded, $rec['entry_hash'])) {
         return false;
       }

@@ -89,6 +89,14 @@ else
   echo "lean absent: lean compile gate skipped"
 fi
 
+echo "== hack gate =="
+HH_CLIENT="$(command -v hh_client || true)"
+if [ -n "$HH_CLIENT" ]; then
+  ( cd hack && "$HH_CLIENT" check . ) || FAIL=1
+else
+  echo "hh_client absent: hack typecheck gate skipped"
+fi
+
 if [ "$FAIL" = "0" ]; then
   echo "GATE PASS"
 else

@@ -41,6 +41,6 @@ final class Vault {
   }
 
   public function keys(): vec<string> {
-    return vec(\array_keys($this->entries));
+    return \array_keys($this->entries);
   }
 }
