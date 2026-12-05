@@ -1,5 +1,6 @@
 (* SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001 *)
 (* Copyright (C) 2026 SnapKitty West *)
+(* Status: PROVED-CORE *)
 
 From Coq Require Import ZArith Arith Lia.
 Open Scope Z_scope.
