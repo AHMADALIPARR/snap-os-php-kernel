@@ -1,0 +1,36 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y coq
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Header and proof gate
+        run: bash formal/check_gate.sh
+  php:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: sodium, openssl, hash, ffi, gmp, bcmath
+          ini-values: ffi.enable=true
+      - run: php tests/kernel_runtime.php
+      - run: php tests/run_all.php
+  hack:
+    runs-on: ubuntu-24.04
+    container: hhvm/hhvm:latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd hack && hh_client check
+      - run: hhvm hack/boot.hack
+      - run: hhvm hack/tests/kernel_runtime.hack
