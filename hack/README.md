@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001 -->
+<!-- Copyright (C) 2026 SnapKitty West -->
+
 # Hack · SnapOS\Kernel
 
 Strict-Hack mirror of `src/SnapOS/Kernel/`.

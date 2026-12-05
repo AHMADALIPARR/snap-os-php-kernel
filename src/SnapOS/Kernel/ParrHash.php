@@ -1,4 +1,6 @@
 <?php
+// SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001
+// Copyright (C) 2026 SnapKitty West
 declare(strict_types=1);
 
 namespace SnapOS\Kernel;
