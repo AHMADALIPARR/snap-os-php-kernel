@@ -13,7 +13,7 @@ final class Vault {
     $rawKey = \hash('sha256', $masterKey, true);
     $iv = \random_bytes(12);
     $tag = '';
-    $cipher = \openssl_encrypt($secret, 'aes-256-gcm', $rawKey, \OPENSSL_RAW_DATA, $iv, inout $tag, $keyId);
+    $cipher = \openssl_encrypt_with_tag($secret, 'aes-256-gcm', $rawKey, \OPENSSL_RAW_DATA, $iv, inout $tag, $keyId);
     if ($cipher === false) {
       throw new \RuntimeException('Vault encryption failed');
     }
@@ -26,7 +26,7 @@ final class Vault {
     }
     $rawKey = \hash('sha256', $masterKey, true);
     $rec = $this->entries[$keyId];
-    $plain = \openssl_decrypt(
+    $plain = \openssl_decrypt_with_tag(
       $rec['cipher'],
       'aes-256-gcm',
       $rawKey,
