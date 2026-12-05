@@ -15,15 +15,25 @@ Last updated: 2026-12-04
 | Digest matches independent vectors (empty, abc, 4 KiB, 4 KiB+1) | ADMIT | tests/run_all.php + original php/test.php | Vectors preserved from LAB-7319 v4 |
 | Streaming = memory agreement | ADMIT | original test | |
 | Order / length / substitution sensitivity | ADMIT | tests | |
-| Merkle inclusion proof generation | OPEN | Merkle/MerkleTree.php | Path reconstruction is approximate; full forest-aware proof OPEN |
+| Merkle inclusion proof generation | OPEN | Merkle/MerkleTree.php; formal/coq/MerkleTree.v; formal/lean/MerkleTree.lean | Formal inclusion proposition discharged in Coq + Lean (inclusion_correct, opening_binds_leaf under explicit collision-resistance assumptions, fail-closed verify_path). Runtime PHP path reconstruction is approximate; conformance to the formal specification OPEN |
 | Directory manifest + verify | ADMIT | ParrHash::directoryManifest / verifyDirectoryManifest | |
-| Independent Python reference | ADMIT | ParrHash/reference.py (from v4) | |
-| Lean/Coq formalization of forest construction | OPEN | formal/ | |
+| Independent Python reference | — | — | ParrHash/reference.py deleted by owner 2026-12-04; zero-Python |
+| Lean/Coq formalization of forest construction | OPEN | formal/ | Canonical balanced Merkle construction formalized (leaves_build, Coq + Lean). PARRHASH forest correspondence OPEN |
+
+## POST-QUANTUM FORMAL (hash-based)
+| Obligation | Status | Evidence | Notes |
+|------------|--------|----------|-------|
+| Lamport OTS lifecycle (keygen from entropy, UNUSED→CONSUMED, consumed rejection, atomic sign-and-consume, length enforcement) | ADMIT (formal) | formal/coq/LamportOTS.v; formal/lean/LamportOTS.lean; formal/THEOREM_REGISTRY.md | Zero Admitted / zero sorry; assumptions inventoried. Unforgeability NOT claimed; requires computational collision resistance |
+| Merkle authentication (domain-separated hashing, canonical build, inclusion, conditional soundness, malformed-path rejection) | ADMIT (formal) | formal/coq/MerkleTree.v; formal/lean/MerkleTree.lean | Soundness conditional on explicit leaf/node injectivity assumptions |
+| Modular inverse + prime-field properties | ADMIT (formal, Coq) | formal/coq/Euclid.v; formal/coq/ModularArith.v | fe_inv repaired to extended Euclid; has_inv_of_prime proved |
+| Lattice foundations (poly quotient rings, negacyclic mul, centered reduction, NTT + inverse NTT, ML-KEM/ML-DSA parameters) | OPEN | — | Next formal phase; no complete ML-KEM/ML-DSA security claim |
+| Production PQC migration (OpenSSL 3.5+: SLH-DSA-SHAKE-256s root, ML-DSA-65 operational, ML-KEM-768 session, KMAC256, AES-256-GCM) | OPEN | — | Ed25519 is classical-only; retain exclusively for explicitly identified classical compatibility; never silently downgrade PQ sessions |
+| Durable one-time signing state (restart/concurrency/recovery) | OPEN | — | In-memory state insufficient for production enforcement |
 
 ## VAULT
 | Obligation | Status | Evidence | Notes |
 |------------|--------|----------|-------|
-| Ed25519 keygen / sign / verify | ADMIT | tests | sodium |
+| Ed25519 keygen / sign / verify | ADMIT | tests | sodium; classical security only, not post-quantum |
 | Password-sealed identity storage (Argon2id + secretbox) | ADMIT | tests | |
 | Wrong-password rejection | ADMIT | tests | |
 | Memory zeroization of seed | ADMIT | code | __destruct |
@@ -54,7 +64,7 @@ Last updated: 2026-12-04
 | Finite-field element | BLOCKED | same | |
 | Rational arithmetic | OPEN | — | |
 | Polynomial evaluation | OPEN | — | |
-| Lean 4 / Coq specs for modular ops | OPEN | formal/ | |
+| Lean 4 / Coq specs for modular ops | OPEN | formal/ | Coq ADMIT: FieldElement.v repaired (did not compile as found), Euclid.v + ModularArith.v inverse/prime-field proofs, zero Admitted. Lean FieldElement (Mathlib ZMod) not re-verified this round |
 
 ## REGISTRY
 | Obligation | Status | Evidence | Notes |
@@ -70,7 +80,7 @@ Last updated: 2026-12-04
 | PHP 8 FFI → C ABI (libsnap_os.so) | ADMIT (adapter) | NativeBridge/FfiBridge.php | Fail-closed until .so present; symbols defined |
 | Native library present + station encode/decode | BLOCKED | runtimeInfo() | libsnap_os.so not shipped in this tree |
 | Call into HHVM / Hack bytecode from PHP | — | — | Explicitly impossible; different VMs |
-| Hack parallel backend | OPEN | hack/ | Skeleton only; no HHVM evidence |
+| Hack parallel backend | OPEN | hack/ | Wiring PR #1 open (hhconfig/autoload/boot/smoke test); no HHVM evidence yet; CI workflow blocked on GitHub App workflows permission |
 
 ## UI tabs
 | Obligation | Status | Evidence | Notes |
@@ -84,4 +94,4 @@ Last updated: 2026-12-04
 | Real PHP runtime testing | ADMIT | tests/run_all.php (22 PASS) | |
 | Malformed binary / tampering tests | ADMIT | session + vault + ledger | |
 | Reproducible verification commands | ADMIT | README | |
-| Preserve C++ station, helix, Fibonacci, Pascal/6502 | ADMIT | not modified; original LAB-7319-v4 artifacts kept separate | |
+| Preserve C++ station, helix, Fibonacci, Pascal/6502 | ADMIT | not modified; original LAB-7319-v4 artifacts kept separate |
