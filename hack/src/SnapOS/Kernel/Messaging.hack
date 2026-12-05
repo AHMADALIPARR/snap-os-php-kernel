@@ -1,4 +1,4 @@
-<?hh // strict
+// strict
 // SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001
 // Copyright (C) 2026 SnapKitty West
 // Status: RUNTIME
@@ -28,6 +28,6 @@ final class Messaging {
   }
 
   public function channels(): vec<string> {
-    return vec(\array_keys($this->queues));
+    return \array_keys($this->queues);
   }
 }

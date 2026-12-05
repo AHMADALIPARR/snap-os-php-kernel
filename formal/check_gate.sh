@@ -15,7 +15,7 @@ FAIL=0
 echo "== header gate =="
 while IFS= read -r f; do
   case "$f" in
-    ./SHA256SUMS|./SHA3-512SUMS|./hack/.hhconfig|\
+    ./.git/*|./.github/*|./SHA256SUMS|./SHA3-512SUMS|./hack/.hhconfig|\
     "./SNAPKITTY OPAQUE SOURCE.LICENSE") continue ;;
   esac
   if ! grep -q "SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001" "$f"; then
@@ -87,6 +87,14 @@ if [ -x "$LEAN" ]; then
   rm -f "$TMP"
 else
   echo "lean absent: lean compile gate skipped"
+fi
+
+echo "== hack gate =="
+HH_CLIENT="$(command -v hh_client || true)"
+if [ -n "$HH_CLIENT" ]; then
+  ( cd hack && "$HH_CLIENT" check . ) || FAIL=1
+else
+  echo "hh_client absent: hack typecheck gate skipped"
 fi
 
 if [ "$FAIL" = "0" ]; then

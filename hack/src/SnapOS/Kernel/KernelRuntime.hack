@@ -1,4 +1,4 @@
-<?hh // strict
+// strict
 // SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001
 // Copyright (C) 2026 SnapKitty West
 // Status: RUNTIME
@@ -42,7 +42,7 @@ final class KernelRuntime {
       $payload = $r['payload'];
       if (($payload['event'] ?? null) === 'kernel_boot') {
         $s = $payload['station'] ?? null;
-        return $s === null ? null : (string)$s;
+        return $s is string ? $s : null;
       }
     }
     return null;

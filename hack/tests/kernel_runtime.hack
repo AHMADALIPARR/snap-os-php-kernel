@@ -7,7 +7,7 @@
 // PHP kernel suite's boot assertions. Throws on any failure so
 // HHVM exits nonzero in CI.
 <<__EntryPoint>>
-function main(): void {
+function kernel_runtime_test_main(): void {
   include_once __DIR__.'/../autoload.hack';
   snapos_kernel_autoload();
   $rt = \SnapOS\Kernel\KernelRuntime::boot('7319');
