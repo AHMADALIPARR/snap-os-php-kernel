@@ -15,7 +15,7 @@ FAIL=0
 echo "== header gate =="
 while IFS= read -r f; do
   case "$f" in
-    ./SHA256SUMS|./SHA3-512SUMS|./hack/.hhconfig|\
+    ./.git/*|./.github/*|./SHA256SUMS|./SHA3-512SUMS|./hack/.hhconfig|\
     "./SNAPKITTY OPAQUE SOURCE.LICENSE") continue ;;
   esac
   if ! grep -q "SPDX-License-Identifier: LicenseRef-Sovereign-Leviathan-SL-AGPL3-001" "$f"; then

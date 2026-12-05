@@ -7,7 +7,7 @@
 // Boots the kernel for station 7319 and fails closed if the
 // boot ledger record does not carry the station id.
 <<__EntryPoint>>
-function main(): void {
+function boot_main(): void {
   include_once __DIR__.'/autoload.hack';
   snapos_kernel_autoload();
   $rt = \SnapOS\Kernel\KernelRuntime::boot('7319');
